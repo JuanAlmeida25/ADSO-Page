@@ -4,9 +4,9 @@
     --surface: #ffffff;
     --text: #2d3436;
     --text-light: #636e72;
-    --primary: #2563eb;
+    --primary: #a113f3;
     --primary-dark: #1d4ed8;
-    --accent: #06b6d4;
+    --accent: #aa0000;
     --border: #e2e8f0;
     --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
     --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.1);
@@ -300,11 +300,11 @@ body.dark .theme-icon.moon {
 .btn-primary {
     background: var(--gradient);
     color: #fff;
-    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 8px 25px rgba(235, 0, 0, 0.35);
 }
 .btn-primary:hover {
     transform: translateY(-3px);
-    box-shadow: 0 14px 35px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 14px 35px rgba(25, 218, 0, 0.685);
 }
 .btn-outline {
     background: transparent;
@@ -313,7 +313,7 @@ body.dark .theme-icon.moon {
     margin-left: 0.8rem;
 }
 .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(238, 0, 0, 0.1);
     border-color: #fff;
     transform: translateY(-3px);
 }
