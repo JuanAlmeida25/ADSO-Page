@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADSO - Análisis y Desarrollo de Software</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">⚙️ ADSO</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#que-es">¿Qué es?</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#plan">Plan de estudios</a></li>
+        <li><a href="#tecnologias">Tecnologías</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo oscuro">
+        <span class="theme-icon sun">☀️</span>
+        <span class="theme-icon moon">🌙</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="hero-badge">🎓 Programa Técnico • SENA</span>
+      <h1>Análisis y <span class="highlight">Desarrollo</span> de Software</h1>
+      <p>
+        Fórmate como técnico profesional en <strong>ADSO</strong>, domina el ciclo de vida del software
+        y conviértete en un desarrollador integral preparado para el mundo laboral.
+      </p>
+      <a href="#que-es" class="btn btn-primary">Explorar programa</a>
+      <a href="#tecnologias" class="btn btn-outline">Ver tecnologías</a>
+    </div>
+    <div class="scroll-indicator" onclick="document.getElementById('que-es').scrollIntoView({behavior:'smooth'})">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ===== ¿QUÉ ES ADSO? ===== -->
+  <section class="section" id="que-es">
+    <div class="section-title">
+      <h2>¿Qué es ADSO?</h2>
+      <span class="line"></span>
+      <p>Un programa de formación técnica con enfoque práctico e integral</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">📋</span>
+        <h3>Análisis de requisitos</h3>
+        <p>Aprende a levantar, documentar y validar requerimientos funcionales y no funcionales para proyectos de
+          software reales.</p>
+        <span class="tag">Fase 1</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏗️</span>
+        <h3>Diseño y arquitectura</h3>
+        <p>Modela sistemas usando UML, define arquitecturas limpias y aplica patrones de diseño reconocidos en la
+          industria.</p>
+        <span class="tag">Fase 2</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">💻</span>
+        <h3>Desarrollo full-stack</h3>
+        <p>Construye aplicaciones web completas con frontend, backend y bases de datos utilizando tecnologías modernas.
+        </p>
+        <span class="tag">Fase 3</span>
+      </div>
+      <div class="card">
+        <span class="card-icon">🧪</span>
+        <h3>Pruebas y despliegue</h3>
+        <p>Implementa pruebas unitarias, de integración y despliega tus aplicaciones en servidores reales con CI/CD.</p>
+        <span class="tag">Fase 4</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HABILIDADES ===== -->
+  <section class="section" id="habilidades">
+    <div class="section-title">
+      <h2>Habilidades que desarrollarás</h2>
+      <span class="line"></span>
+      <p>Competencias técnicas y blandas para el entorno laboral</p>
+    </div>
+    <div class="cards-grid habilidades-grid">
+      <div class="card">
+        <span class="card-icon">🧠</span>
+        <h3>Pensamiento lógico</h3>
+        <p>Resuelve problemas complejos descomponiéndolos en partes manejables con algoritmos eficientes.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🤝</span>
+        <h3>Trabajo en equipo</h3>
+        <p>Colabora en proyectos grupales simulando entornos reales con metodologías ágiles como Scrum.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔍</span>
+        <h3>Depuración eficaz</h3>
+        <p>Identifica y corrige errores rápidamente usando herramientas de debugging y buenas prácticas.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📚</span>
+        <h3>Aprendizaje continuo</h3>
+        <p>Adquiere la disciplina de mantenerte actualizado en un ecosistema tecnológico en constante evolución.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PLAN DE ESTUDIOS (ACORDEÓN) ===== -->
+  <section class="section" id="plan">
+    <div class="section-title">
+      <h2>Plan de estudios</h2>
+      <span class="line"></span>
+      <p>Estructura curricular del programa ADSO</p>
+    </div>
+    <div class="accordion" id="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          📌 Trimestre 1 — Fundamentos de programación
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Introducción a la lógica de programación, algoritmos, pseudocódigo, diagramas de flujo y fundamentos de
+            Python. Variables, estructuras de control, funciones y manejo básico de archivos.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          📌 Trimestre 2 — Programación orientada a objetos
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Clases, objetos, herencia, polimorfismo, encapsulamiento. Uso de Java y C#. Introducción a bases de datos
+            relacionales con MySQL y PostgreSQL. Consultas SQL avanzadas.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          📌 Trimestre 3 — Desarrollo web frontend
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>HTML5 semántico, CSS3 avanzado (Flexbox, Grid), JavaScript moderno (ES6+), manipulación del DOM, consumo de
+            APIs REST y fundamentos de React.js.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          📌 Trimestre 4 — Backend y bases de datos
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Node.js con Express, Python con Django/Flask, APIs RESTful, autenticación JWT, ORMs, MongoDB, despliegue en
+            la nube (Render, Vercel, AWS).</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          📌 Trimestre 5 — Proyecto integrador
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>Desarrollo de un proyecto real desde cero aplicando todas las competencias adquiridas. Metodología Scrum,
+            control de versiones con Git/GitHub, presentación final ante evaluadores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECNOLOGÍAS INTERACTIVAS ===== -->
+  <section class="section" id="tecnologias">
+    <div class="section-title">
+      <h2>Tecnologías clave</h2>
+      <span class="line"></span>
+      <p>Haz clic en cada tecnología para ver más detalles</p>
+    </div>
+    <div class="tech-scroll" id="techChips">
+      <span class="tech-chip active-chip" data-tech="html">🟠 HTML5 & CSS3</span>
+      <span class="tech-chip" data-tech="js">🟡 JavaScript</span>
+      <span class="tech-chip" data-tech="react">🔵 React.js</span>
+      <span class="tech-chip" data-tech="node">🟢 Node.js</span>
+      <span class="tech-chip" data-tech="python">🐍 Python</span>
+      <span class="tech-chip" data-tech="sql">🗄️ SQL</span>
+      <span class="tech-chip" data-tech="git">🔀 Git & GitHub</span>
+      <span class="tech-chip" data-tech="docker">🐳 Docker</span>
+    </div>
+    <div class="tech-detail" id="techDetail">
+      <p>Selecciona una tecnología para ver más información.</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>© 2026 <strong>ADSO</strong> — Análisis y Desarrollo de Software. Página informativa creada con 💙 HTML, CSS & JS
+      puro.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>

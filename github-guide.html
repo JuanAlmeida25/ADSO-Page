@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía para subir tu proyecto a GitHub</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #f6f8fa;
+            --text: #1f2328;
+            --text-light: #656d76;
+            --border: #d0d7de;
+            --primary: #2da44e;
+            --primary-dark: #1a7f37;
+            --code-bg: #f6f8fa;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --radius: 12px;
+            --transition: 0.25s ease;
+        }
+
+        body.dark {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --text: #e6edf3;
+            --text-light: #8b949e;
+            --border: #30363d;
+            --code-bg: #161b22;
+            --shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background var(--transition), color var(--transition);
+            padding-bottom: 3rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            background: rgba(255,255,255,0.85);
+        }
+        body.dark .navbar {
+            background: rgba(13,17,23,0.9);
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo span {
+            color: var(--primary);
+        }
+        .theme-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            width: 44px;
+            height: 24px;
+            cursor: pointer;
+            position: relative;
+            padding: 0;
+        }
+        .theme-btn::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #2da44e;
+            transition: transform var(--transition);
+        }
+        body.dark .theme-btn::before {
+            transform: translateX(20px);
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Pasos */
+        .step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+        .step:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .step-number {
+            background: var(--primary);
+            color: #fff;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .step h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .step p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0.8rem 0;
+            position: relative;
+        }
+        .code-block .prompt {
+            color: var(--primary);
+            user-select: none;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.8rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.25rem 0.7rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: background var(--transition);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .code-block:hover .copy-btn {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .copy-btn:hover {
+            background: var(--border);
+        }
+
+        .note {
+            background: #ddf4ff;
+            border-left: 4px solid #54aeff;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            color: #1f2328;
+        }
+        body.dark .note {
+            background: #0d2b3e;
+            color: #c9d1d9;
+            border-left-color: #58a6ff;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .step {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">🐙 <span>GitHub</span> Guide</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Cambiar tema"></button>
+    </nav>
+
+    <main class="container">
+        <div class="hero">
+            <h1>🚀 Sube tu proyecto ADSO a GitHub</h1>
+            <p>Aprende paso a paso cómo publicar tu página web en un repositorio remoto con Git y GitHub.</p>
+        </div>
+
+        <!-- Paso 0: Requisitos -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">0</div>
+                <h2>Requisitos previos</h2>
+            </div>
+            <p>Antes de empezar, asegúrate de tener instalado <strong>Git</strong> en tu computadora y una cuenta en <a href="https://github.com" target="_blank" rel="noopener">GitHub.com</a>.</p>
+            <div class="code-block">
+                <span class="prompt"># Verifica que Git esté instalado</span><br>
+                git --version
+            </div>
+            <p>Si no aparece la versión, descarga Git desde <a href="https://git-scm.com" target="_blank">git-scm.com</a>.</p>
+        </div>
+
+        <!-- Paso 1 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2>Crea un repositorio en GitHub</h2>
+            </div>
+            <p>Inicia sesión en GitHub y haz clic en el botón <strong>"+"</strong> (arriba a la derecha) → <strong>"New repository"</strong>. Elige un nombre (ej: <em>adso-proyecto</em>), mantenlo público y <strong>no</strong> marques "Initialize this repository with a README". Luego presiona "Create repository".</p>
+            <div class="note">
+                💡 Copia la URL que aparece (algo como <code>https://github.com/tu-usuario/adso-proyecto.git</code>). La necesitarás después.
+            </div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2>Inicializa el repositorio local</h2>
+            </div>
+            <p>Abre una terminal en la carpeta donde tienes los archivos <code>index.html</code>, <code>style.css</code> y <code>script.js</code>. Ejecuta:</p>
+            <div class="code-block">
+                <span class="prompt">$</span> git init<br>
+                <span class="prompt">$</span> git branch -M main
+            </div>
+            <p>Esto crea un nuevo repositorio Git y renombra la rama principal a <strong>main</strong>.</p>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2>Agrega los archivos al área de preparación</h2>
+            </div>
+            <p>Con el siguiente comando, añades todos los archivos del proyecto al staging area (preparados para el commit):</p>
+            <div class="code-block">
+                <span class="prompt">$</span> git add .
+            </div>
+            <p>Puedes verificar los archivos agregados con <code>git status</code>.</p>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2>Crea el primer commit</h2>
+            </div>
+            <p>Un commit guarda los cambios en el historial del repositorio. Escribe un mensaje descriptivo:</p>
+            <div class="code-block">
+                <span class="prompt">$</span> git commit -m "Primer commit: página ADSO con HTML, CSS y JS"
+            </div>
+        </div>
+
+        <!-- Paso 5 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2>Conecta con el repositorio remoto</h2>
+            </div>
+            <p>Enlaza tu repositorio local con el repositorio de GitHub que creaste en el paso 1. Reemplaza la URL con la tuya:</p>
+            <div class="code-block">
+                <span class="prompt">$</span> git remote add origin https://github.com/tu-usuario/adso-proyecto.git
+            </div>
+            <p>Puedes confirmar que se agregó correctamente con <code>git remote -v</code>.</p>
+        </div>
+
+        <!-- Paso 6 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2>Sube el código a GitHub</h2>
+            </div>
+            <p>Finalmente, empuja (push) el commit a la rama principal del repositorio remoto:</p>
+            <div class="code-block">
+                <span class="prompt">$</span> git push -u origin main
+            </div>
+            <p>La primera vez te pedirá autenticación (usuario y token personal de GitHub, o acceso mediante navegador). La opción <code>-u</code> establece la rama remota por defecto para futuros pushes.</p>
+        </div>
+
+        <!-- Paso 7 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2>¡Listo! Verifica tu proyecto en GitHub</h2>
+            </div>
+            <p>Regresa a la página de tu repositorio en GitHub y actualiza. Deberías ver tus archivos. Además, puedes activar <strong>GitHub Pages</strong> desde Settings → Pages para publicar tu sitio web (elige la rama main y carpeta root).</p>
+            <div class="note">
+                🎉 Felicitaciones, tu página de ADSO ahora está en línea y versionada con Git.
+            </div>
+        </div>
+
+        <!-- Consejos adicionales -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">✨</div>
+                <h2>Consejos adicionales</h2>
+            </div>
+            <ul style="padding-left: 1.5rem; color: var(--text-light); margin-bottom: 1rem;">
+                <li>Añade un archivo <code>README.md</code> con una descripción de tu proyecto.</li>
+                <li>Crea un <code>.gitignore</code> si manejas archivos sensibles o dependencias.</li>
+                <li>Usa <code>git pull</code> antes de cada nuevo cambio si trabajas en equipo.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Guía creada con 💚 para aprender Git y GitHub • © 2026</p>
+    </footer>
+
+    <script>
+        // Modo oscuro
+        const toggleBtn = document.getElementById('themeToggle');
+        const body = document.body;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark');
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Botón de copiar en bloques de código (opcional)
+        document.querySelectorAll('.code-block').forEach(block => {
+            // Solo agregar botón si no existe ya
+            if (!block.querySelector('.copy-btn')) {
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.textContent = 'Copiar';
+                btn.addEventListener('click', () => {
+                    const text = block.innerText.replace('Copiar', '').trim();
+                    navigator.clipboard.writeText(text).then(() => {
+                        btn.textContent = '¡Copiado!';
+                        setTimeout(() => btn.textContent = 'Copiar', 1500);
+                    });
+                });
+                block.appendChild(btn);
+            }
+        });
+    </script>
+</body>
+</html>
