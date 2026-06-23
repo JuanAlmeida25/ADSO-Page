@@ -1,12 +1,13 @@
 /* ===== RESET & VARIABLES ===== */
 :root {
-    --bg: #f5f7fa;
-    --surface: #ffffff;
-    --text: #2d3436;
-    --text-light: #636e72;
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --accent: #06b6d4;
+    :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #e2e8f0;
+    --text-light: #94a3b8;
+    --primary: #22c55e;
+    --primary-dark: #16a34a;
+    --accent: #38bdf8;
     --border: #e2e8f0;
     --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
     --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.1);
